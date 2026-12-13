@@ -1,0 +1,8 @@
+# Codurile QR de pe materiale duc la pagina principală (scanările se văd în Cloudflare)
+/pliant      /  302
+/pliant-a4   /  302
+/pliant-a3   /  302
+/pliant-a2   /  302
+/carte       /  302
+/card        /  302
+/magnet      /  302

@@ -34,16 +34,16 @@ var DET=g('DETAILING_COMPLET',[350,380,400,450,550]), DETH=g('DETAILING_DURATA_M
 var INT=g('PACHET_INTRETINERE',[225,235,255,275,325]);
 function five(v){return [v,v,v,v,v];}
 var OPT_DEF=[
- {cod:'piele',nume:'Curățare piele în detaliu',pret:[195,205,225,245,285],durata_min:[90,120],cu_reducere:true},
- {cod:'pachet',nume:'Pachet tratament hidrofob (parbriz + laterale + lunetă)',pret:[160,165,170,175,195],durata_min:[60,60],cu_reducere:true},
- {cod:'ceara',nume:'Ceară ceramică pentru caroserie',pret:[195,205,225,245,285],durata_min:[60,90],cu_reducere:true,nota:'doar pentru mașina spălată la exterior în ziua respectivă sau în ziua anterioară'},
+ {cod:'piele',nume:'Curățare piele în detaliu',pret:[195,205,225,245,275],durata_min:[90,120],durata_max_9_locuri:150,cu_reducere:true},
+ {cod:'pachet',nume:'Pachet tratament hidrofob (parbriz + laterale + lunetă)',pret:[160,165,170,175,195],durata_min:[60,60],durata_max_9_locuri:90,cu_reducere:true},
+ {cod:'ceara',nume:'Ceară ceramică pentru caroserie',pret:[195,205,225,245,275],durata_min:[60,90],cu_reducere:true,nota:'doar pentru mașina spălată la exterior în ziua respectivă sau în ziua anterioară'},
  {cod:'centuri',nume:'Curățare centuri de siguranță',pret_pe_bucata:15,durata_min:[10,10]},
  {cod:'anvelope',nume:'Luciu pentru anvelope',pret:40,durata_min:[15,15],nota:'doar pentru mașina spălată la exterior'},
  {cod:'parbriz',nume:'Tratament hidrofob parbriz',pret:95,durata_min:[30,30]},
  {cod:'laterale',nume:'Tratament hidrofob: geamuri laterale + lunetă',pret:100,durata_min:[30,30]}
 ];
 var OPT=g('SERVICII_OPTIONALE',OPT_DEF).map(function(x){var d=x.durata_min||[0,0];if(typeof d==='number')d=[d,d];
- var o={k:String(x.cod),n:x.nume,d:d};if(x.cu_reducere)o.disc=1;if(x.nota)o.note=x.nota;
+ var o={k:String(x.cod),n:x.nume,d:d};if(x.cu_reducere)o.disc=1;if(x.nota)o.note=x.nota;if(x.durata_max_9_locuri)o.d9=x.durata_max_9_locuri;
  if(x.pret_pe_bucata!=null){o.unit=x.pret_pe_bucata;o.qty=1;o.d=[d[0],d[0]];}else o.p=(typeof x.pret==='number')?five(x.pret):x.pret;return o;});
 function optP(k){for(var i=0;i<OPT.length;i++)if(OPT[i].k===k)return OPT[i];return null;}
 var PA=g('PAR_ANIMALE',[25,50,75]);
@@ -201,7 +201,7 @@ function calcCar(st){
  if(st.main==='int'){r.lines.push(['Pachet întreținere interior',INT[c]]);r.dmin+=120;r.dmax+=180;r.hasMain=true;}
  OPT.forEach(function(o){
   if(o.qty){if(st.cent>0){r.hasOpt=true;r.lines.push([o.n.replace(' de siguranță','')+' ×'+st.cent,o.unit*st.cent]);r.dmin+=o.d[0]*st.cent;r.dmax+=o.d[0]*st.cent;}return;}
-  if(st.opt[o.k]){r.hasOpt=true;r.lines.push([o.n,o.p[c]]);r.dmin+=o.d[0];r.dmax+=o.d[1];if(o.disc){r.q=true;r.base+=o.p[c];}}
+  if(st.opt[o.k]){r.hasOpt=true;r.lines.push([o.n,o.p[c]]);r.dmin+=o.d[0];r.dmax+=(c===4&&o.d9)?o.d9:o.d[1];if(o.disc){r.q=true;r.base+=o.p[c];}}
  });
  r.q=r.q&&st.main==='det';if(r.q)r.base+=DET[c];
  r.pet=PET.filter(function(p){return p[0]===st.pet;})[0]||PET[0];

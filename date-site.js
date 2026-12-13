@@ -92,17 +92,18 @@ window.MDG = {
   //   nume:         cum apare în coș și în mesajul de WhatsApp
   //   pret:         5 prețuri [Compactă, Break, SUV, 7 locuri, 9 locuri] SAU un singur preț pentru toate
   //   durata_min:   [durata minimă, durata maximă] în minute
+  //   durata_max_9_locuri: (opțional) durata maximă doar pentru mașina de 9 locuri, în minute
   //   cu_reducere:  true = intră la reducerea de −10% / −15% (pune-l înaintea celor fără reducere)
   //   nota:         (opțional) un text mic sub nume, în coș
   SERVICII_OPTIONALE: [
     { cod: 'piele',    nume: 'Curățare piele în detaliu',
-      pret: [195, 205, 225, 245, 285], durata_min: [90, 120], cu_reducere: true },
+      pret: [195, 205, 225, 245, 275], durata_min: [90, 120], durata_max_9_locuri: 150, cu_reducere: true },
 
     { cod: 'pachet',   nume: 'Pachet tratament hidrofob (parbriz + laterale + lunetă)',
-      pret: [160, 165, 170, 175, 195], durata_min: [60, 60], cu_reducere: true },
+      pret: [160, 165, 170, 175, 195], durata_min: [60, 60], durata_max_9_locuri: 90, cu_reducere: true },
 
     { cod: 'ceara',    nume: 'Ceară ceramică pentru caroserie',
-      pret: [195, 205, 225, 245, 285], durata_min: [60, 90], cu_reducere: true,
+      pret: [195, 205, 225, 245, 275], durata_min: [60, 90], cu_reducere: true,
       nota: 'doar pentru mașina spălată la exterior în ziua respectivă sau în ziua anterioară' },
 
     // Centurile au preț pe bucată (clientul alege câte). Doar acest serviciu funcționează așa.

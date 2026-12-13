@@ -18,7 +18,7 @@ function g(k,d){return C[k]!=null?C[k]:d;}
 var START=g('PRIMA_ZI_DE_LUCRU','2026-12-12');
 var DAY_FROM=g('ORA_INCEPUT','09:00'), DAY_TO=g('ORA_SFARSIT','22:00');
 var AZI_OCUPAT=g('AZI_OCUPAT_DE_LA','18:00');
-var PAUZA=g('PAUZA_INTRE_PROGRAMARI_MIN',15);
+var PAUZA=g('PAUZA_INTRE_PROGRAMARI_MIN',15), PAUZA_AFARA=g('PAUZA_AFARA_CLUJ_MIN',25);
 var timeLost=false;
 var ZN={duminica:0,luni:1,marti:2,miercuri:3,joi:4,vineri:5,sambata:6};
 var WEEKLY={},FAC=g('FACULTATE',{marti:[['08:30','11:45']],miercuri:[['13:45','17:00']],vineri:[['08:30','13:30']]});
@@ -305,8 +305,9 @@ function renderCart(){
  var o0=el('option',null,S.date?'Alege ora':'Alege întâi ziua');o0.value='';ts.appendChild(o0);
  var rr=compute(),early=!!(rr&&rr.two&&rr.dmax>13*60);
  var need=(rr&&!rr.empty)?rr.dmax:0,anyT=false,selOk=false,tmsg='';
+ var zv=$('i-zone')?$('i-zone').value:'Cluj-Napoca',P=(zv&&zv!=='Cluj-Napoca')?PAUZA_AFARA:PAUZA;
  if(S.date){var inf=dayInfo(S.date,early?mins('08:00'):0);(inf.free||[]).forEach(function(f){
-  var a=f[0]+(f[0]>inf.start?PAUZA:0),z=f[1]-(f[1]<F1?PAUZA:0);if(a>=z)return;
+  var a=f[0]+(f[0]>inf.start?P:0),z=f[1]-(f[1]<F1?P:0);if(a>=z)return;
   var t=a;var slots=[t];var nx=Math.ceil((t+1)/30)*30;for(;nx<z;nx+=30)slots.push(nx);
   slots.forEach(function(s){if(s+need>z)return;anyT=true;var op=el('option',null,hm(s));op.value=hm(s);if(S.time===hm(s)){op.selected=true;selOk=true;}ts.appendChild(op);});
  });

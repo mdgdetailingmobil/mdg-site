@@ -18,7 +18,7 @@ function g(k,d){return C[k]!=null?C[k]:d;}
 var START=g('PRIMA_ZI_DE_LUCRU','2026-12-12');
 var DAY_FROM=g('ORA_INCEPUT','09:00'), DAY_TO=g('ORA_SFARSIT','22:00');
 var AZI_OCUPAT=g('AZI_OCUPAT_DE_LA','18:00');
-var PAUZA=g('PAUZA_INTRE_PROGRAMARI_MIN',20);
+var PAUZA=g('PAUZA_INTRE_PROGRAMARI_MIN',15);
 var timeLost=false;
 var ZN={duminica:0,luni:1,marti:2,miercuri:3,joi:4,vineri:5,sambata:6};
 var WEEKLY={},FAC=g('FACULTATE',{marti:[['08:30','11:45']],miercuri:[['13:45','17:00']],vineri:[['08:30','13:30']]});

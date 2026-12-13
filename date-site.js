@@ -30,7 +30,7 @@ window.MDG = {
 
   // Pauza minimă între două programări (drum și pregătire), în minute.
   // Coșul nu lasă clientul să aleagă o oră la care serviciul nu încape cu tot cu pauza.
-  PAUZA_INTRE_PROGRAMARI_MIN: 20,
+  PAUZA_INTRE_PROGRAMARI_MIN: 15,
 
   // Orele de facultate, care se repetă în fiecare săptămână.
   // Zile posibile: luni, marti, miercuri, joi, vineri, sambata, duminica

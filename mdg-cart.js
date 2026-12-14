@@ -34,7 +34,7 @@ var DET=g('DETAILING_COMPLET',[350,380,400,450,550]), DETH=g('DETAILING_DURATA_M
 var INT=g('PACHET_INTRETINERE',[225,235,255,275,325]);var INTH=g('INTRETINERE_DURATA_MIN',[120,135,150,165,180]);
 function five(v){return [v,v,v,v,v];}
 var OPT_DEF=[
- {cod:'piele',nume:'Curățare piele în detaliu',pret:[195,205,225,245,275],durata_min:[90,90,105,120,150],cu_reducere:true},
+ {cod:'piele',nume:'Curățare scaune din piele',pret:[195,205,225,245,275],durata_min:[90,90,105,120,150],cu_reducere:true},
  {cod:'pachet',nume:'Pachet tratament hidrofob (parbriz + laterale + lunetă)',pret:[160,165,170,175,195],durata_min:[60,60,75,75,90],cu_reducere:true},
  {cod:'ceara',nume:'Ceară ceramică pentru caroserie',pret:[195,205,225,245,275],durata_min:[60,60,75,75,90],cu_reducere:true,nota:'doar pentru mașina spălată la exterior în ziua respectivă sau în ziua anterioară'},
  {cod:'centuri',nume:'Curățare centuri de siguranță',pret_pe_bucata:15,durata_min:[10,10]},

@@ -100,7 +100,7 @@ window.MDG = {
   //   cu_reducere:  true = intră la reducerea de −10% / −15% (pune-l înaintea celor fără reducere)
   //   nota:         (opțional) un text mic sub nume, în coș
   SERVICII_OPTIONALE: [
-    { cod: 'piele',    nume: 'Curățare piele în detaliu',
+    { cod: 'piele',    nume: 'Curățare scaune din piele',
       pret: [195, 205, 225, 245, 275], durata_min: [90, 90, 105, 120, 150], cu_reducere: true },
 
     { cod: 'pachet',   nume: 'Pachet tratament hidrofob (parbriz + laterale + lunetă)',

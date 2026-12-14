@@ -39,8 +39,8 @@ var OPT_DEF=[
  {cod:'ceara',nume:'Ceară ceramică pentru caroserie',pret:[195,205,225,245,275],durata_min:[60,60,75,75,90],cu_reducere:true,nota:'doar pentru mașina spălată la exterior în ziua respectivă sau în ziua anterioară'},
  {cod:'centuri',nume:'Curățare centuri de siguranță',pret_pe_bucata:15,durata_min:[10,10]},
  {cod:'anvelope',nume:'Luciu pentru anvelope',pret:40,durata_min:[15,15],nota:'doar pentru mașina spălată la exterior'},
- {cod:'parbriz',nume:'Tratament hidrofob parbriz',pret:[95,95,100,105,120],durata_min:[30,30]},
- {cod:'laterale',nume:'Tratament hidrofob: geamuri laterale + lunetă',pret:[100,105,110,120,140],durata_min:[30,30]}
+ {cod:'parbriz',nume:'Tratament hidrofob parbriz',pret:[95,95,100,105,120],durata_min:[30,30,35,35,40]},
+ {cod:'laterale',nume:'Tratament hidrofob: geamuri laterale + lunetă',pret:[100,105,110,120,140],durata_min:[30,30,40,40,50]}
 ];
 var OPT=g('SERVICII_OPTIONALE',OPT_DEF).map(function(x){var d=x.durata_min||[0,0];if(typeof d==='number')d=[d,d];var dc=null;if(d.length===5){dc=d;d=[Math.min.apply(null,d),Math.max.apply(null,d)];}
  var o={k:String(x.cod),n:x.nume,d:d};if(x.cu_reducere)o.disc=1;if(x.nota)o.note=x.nota;if(x.durata_max_9_locuri)o.d9=x.durata_max_9_locuri;if(dc)o.dc=dc;

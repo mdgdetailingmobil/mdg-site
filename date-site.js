@@ -117,10 +117,10 @@ window.MDG = {
       pret: 40, durata_min: [15, 15], nota: 'doar pentru mașina spălată la exterior' },
 
     { cod: 'parbriz',  nume: 'Tratament hidrofob parbriz',
-      pret: [95, 95, 100, 105, 120], durata_min: [30, 30] },
+      pret: [95, 95, 100, 105, 120], durata_min: [30, 30, 35, 35, 40] },
 
     { cod: 'laterale', nume: 'Tratament hidrofob: geamuri laterale + lunetă',
-      pret: [100, 105, 110, 120, 140], durata_min: [30, 30] }
+      pret: [100, 105, 110, 120, 140], durata_min: [30, 30, 40, 40, 50] }
   ],
 
   DEGRESARE_PARBRIZ:      90,   // serviciul „În curând”

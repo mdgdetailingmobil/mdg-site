@@ -47,7 +47,7 @@ var OPT=g('SERVICII_OPTIONALE',OPT_DEF).map(function(x){var d=x.durata_min||[0,0
  if(x.pret_pe_bucata!=null){o.unit=x.pret_pe_bucata;o.qty=1;o.d=[d[0],d[0]];}else o.p=(typeof x.pret==='number')?five(x.pret):x.pret;return o;});
 function optP(k){for(var i=0;i<OPT.length;i++)if(OPT[i].k===k)return OPT[i];return null;}
 var PA=g('PAR_ANIMALE',[25,50,75]);
-var PET=[['nu','Nu',0,0],['putin','Puțin păr',PA[0],15],['mediu','Păr mediu',PA[1],30],['mult','Mult păr',PA[2],45]];
+var PET=[['nu','Nu',0,0],['putin','Păr puțin',PA[0],15],['mediu','Păr mediu',PA[1],30],['mult','Păr mult',PA[2],45]];
 var ZONE_FEE=g('TAXA_DEPLASARE',30), ONLY_OPT_FEE=g('TAXA_DOAR_OPTIONALE',50);
 var WA=g('WHATSAPP','40748584521');
 

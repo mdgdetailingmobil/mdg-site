@@ -21,6 +21,9 @@ window.MDG = {
   // Prima zi din care se pot face rezervări (zilele dinainte apar tăiate).
   PRIMA_ZI_DE_LUCRU: '2026-12-12',
 
+  // Ultima zi care se poate rezerva (calendarul nu merge mai departe de luna ei)
+  ULTIMA_ZI_DE_LUCRU: '2027-02-28',
+
   // Programul zilnic.
   ORA_INCEPUT: '09:00',
   ORA_SFARSIT: '22:00',

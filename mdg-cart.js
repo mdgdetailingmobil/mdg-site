@@ -15,7 +15,7 @@ document.body.appendChild(frag(MODAL));
 /* ===== DATE: vin din date-site.js (window.MDG); valorile de mai jos sunt doar rezervă ===== */
 var C=window.MDG||{};
 function g(k,d){return C[k]!=null?C[k]:d;}
-var START=g('PRIMA_ZI_DE_LUCRU','2026-12-12');
+var START=g('PRIMA_ZI_DE_LUCRU','2026-12-12');var END=g('ULTIMA_ZI_DE_LUCRU','');
 var DAY_FROM=g('ORA_INCEPUT','09:00'), DAY_TO=g('ORA_SFARSIT','22:00');
 var AZI_OCUPAT=g('AZI_OCUPAT_DE_LA','18:00');
 var PAUZA=g('PAUZA_INTRE_PROGRAMARI_MIN',15), PAUZA_AFARA=g('PAUZA_AFARA_CLUJ_MIN',25);
@@ -77,6 +77,7 @@ var F0g=mins(DAY_FROM),F0=F0g,F1=mins(DAY_TO);
 function inFull(k){for(var i=0;i<FULL.length;i++)if(k>=FULL[i][0]&&k<=FULL[i][1])return true;return false;}
 function dayInfo(k,f0){var F0=f0||F0g;
  if(k<START||k<today)return {off:true,past:true};
+ if(END&&k>END)return {off:true};
  if(OFF.indexOf(k)>=0)return {off:true};
  if(inFull(k))return {busy:[[F0,F1]],full:true,free:[]};
  var b=[];
@@ -114,7 +115,7 @@ function save(){try{localStorage.setItem('mdg-cart',JSON.stringify(S));}catch(e)
 
 /* ===== calendar ===== */
 var view=parse(START>today?START:today);view.setDate(1);
-var minView=new Date(view), maxView=new Date(view.getFullYear(),view.getMonth()+3,1);
+var minView=new Date(view), maxView=END?parse(END):new Date(view.getFullYear(),view.getMonth()+3,1);maxView.setDate(1);if(maxView<minView)maxView=new Date(minView);
 var selDay=S.date||'';
 function drawCal(){
  var grid=$('cal-grid');if(!grid)return;

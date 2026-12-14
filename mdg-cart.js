@@ -258,7 +258,7 @@ function cfgUI(st,ids,nm){
    mi.setAttribute('aria-label','Mai puține centuri');pl.setAttribute('aria-label','Mai multe centuri');
    mi.addEventListener('click',function(e){e.preventDefault();st.cent=Math.max(0,st.cent-1);upd();});
    pl.addEventListener('click',function(e){e.preventDefault();st.cent=Math.min(9,st.cent+1);upd();});
-   qd.appendChild(mi);qd.appendChild(bb);qd.appendChild(pl);l.appendChild(qd);l.appendChild(el('span','pr','15 lei / buc.'));
+   qd.appendChild(mi);qd.appendChild(bb);qd.appendChild(pl);l.appendChild(qd);l.appendChild(el('span','pr','15 lei / centură.'));
   }else{
    var cb2=el('input');cb2.type='checkbox';cb2.checked=!!st.opt[x.k];cb2.addEventListener('change',function(){st.opt[x.k]=cb2.checked;upd();});
    l.appendChild(cb2);var nm2=el('span','nm',x.n);

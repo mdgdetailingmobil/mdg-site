@@ -31,7 +31,7 @@ var OFF=g('INDISPONIBIL',[]);
 /* ===== PREȚURI ===== */
 var CARS=['Compactă / Sedan','Break / CUV','SUV','Mașină 7 locuri','Mașină 9 locuri'];
 var DET=g('DETAILING_COMPLET',[350,380,400,450,550]), DETH=g('DETAILING_DURATA_MIN',[210,240,270,300,360]);
-var INT=g('PACHET_INTRETINERE',[225,235,255,275,325]);
+var INT=g('PACHET_INTRETINERE',[225,235,255,275,325]);var INTH=g('INTRETINERE_DURATA_MIN',[120,135,150,165,180]);
 function five(v){return [v,v,v,v,v];}
 var OPT_DEF=[
  {cod:'piele',nume:'Curățare piele în detaliu',pret:[195,205,225,245,275],durata_min:[90,90,105,120,150],cu_reducere:true},
@@ -200,7 +200,7 @@ function calcCar(st){
  var c=st.car;if(c==null)return null;
  var r={st:st,c:c,lines:[],base:0,q:false,hasOpt:false,hasMain:false,dmin:0,dmax:0,disc:0,rate:0,petFee:0};
  if(st.main==='det'){r.lines.push(['Detailing Interior Complet',DET[c]]);r.dmin+=DETH[c];r.dmax+=DETH[c];r.hasMain=true;}
- if(st.main==='int'){r.lines.push(['Pachet întreținere interior',INT[c]]);r.dmin+=120;r.dmax+=180;r.hasMain=true;}
+ if(st.main==='int'){r.lines.push(['Pachet întreținere interior',INT[c]]);r.dmin+=INTH[c];r.dmax+=INTH[c];r.hasMain=true;}
  OPT.forEach(function(o){
   if(o.qty){if(st.cent>0){r.hasOpt=true;r.lines.push([o.n.replace(' de siguranță','')+' ×'+st.cent,o.unit*st.cent]);r.dmin+=o.d[0]*st.cent;r.dmax+=o.d[0]*st.cent;}return;}
   if(st.opt[o.k]){r.hasOpt=true;r.lines.push([o.n,o.p[c]]);if(o.dc){r.dmin+=o.dc[c];r.dmax+=o.dc[c];}else{r.dmin+=o.d[0];r.dmax+=(c===4&&o.d9)?o.d9:o.d[1];}if(o.disc){r.q=true;r.base+=o.p[c];}}

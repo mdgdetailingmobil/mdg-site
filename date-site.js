@@ -88,6 +88,7 @@ window.MDG = {
   DETAILING_DURATA_MIN:   [210, 240, 270, 300, 360],
 
   PACHET_INTRETINERE:     [225, 235, 255, 275, 325],
+  INTRETINERE_DURATA_MIN: [120, 135, 150, 165, 180],
 
   // SERVICII OPȚIONALE — apar în coș în ordinea de aici.
   // Pentru fiecare serviciu:

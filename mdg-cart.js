@@ -365,7 +365,8 @@ function waLink(r){
  var pk=($('i-park')||{}).value;if(pk)L.push('Parcare: '+pk);
  var ob=(($('i-obs')||{}).value||'').trim();if(ob)L.push('Observații: '+ob);
  var petAny=S.pet!=='nu'||(S.two&&S.c2.pet!=='nu');
- if(petAny||ob){L.push('');L.push('Vă trimit și câteva poze cu interiorul mașinii ('+(petAny&&ob?'păr de animale / pete':petAny?'păr de animale':'pentru observațiile de mai sus')+').');}
+ var pete=/(^|[^a-zăâîșțş])(p[aă]t[aăe]|pete|petel|pătat|patat)/i.test(ob);
+ if(petAny||pete){L.push('');L.push('Vă trimit și câteva poze cu interiorul mașinii ('+(petAny&&pete?'păr de animale / pete':petAny?'păr de animale':'pete')+').');}
  return 'https://wa.me/'+WA+'?text='+encodeURIComponent(L.join('\n'));
 }
 function isValid(){

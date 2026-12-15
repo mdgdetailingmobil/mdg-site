@@ -259,6 +259,7 @@ function cfgUI(st,ids,nm){
    mi.addEventListener('click',function(e){e.preventDefault();st.cent=Math.max(0,st.cent-1);upd();});
    pl.addEventListener('click',function(e){e.preventDefault();st.cent=Math.min(9,st.cent+1);upd();});
    qd.appendChild(mi);qd.appendChild(bb);qd.appendChild(pl);l.appendChild(qd);l.appendChild(el('span','pr','15 lei / centură.'));
+   if(st.cent>0){var hc=el('small',null,'');hc.innerHTML='Opțional: scrie la <b>Observații</b> ce centuri vrei curățate (ex. cele din față sau din spate).';hc.style.cssText='flex:1 1 100%;margin-left:30px;font-weight:400;color:#4A5A73;font-size:13px;line-height:1.35';l.appendChild(hc);}
   }else{
    var cb2=el('input');cb2.type='checkbox';cb2.checked=!!st.opt[x.k];cb2.addEventListener('change',function(){st.opt[x.k]=cb2.checked;upd();});
    l.appendChild(cb2);var nm2=el('span','nm',x.n);

@@ -333,7 +333,7 @@ function renderCart(){
    if(cr.petFee)ln('Supliment păr de animale ('+cr.pet[1].toLowerCase()+')','+'+money(cr.petFee)+' lei');
   });
   r.fees.forEach(function(f){ln(f[0],'+'+money(f[1])+' lei');});
-  var t=el('div','tot');t.appendChild(el('span',null,'Total estimativ'));t.appendChild(el('b',null,money(r.total)+' lei'));sum.appendChild(t);
+  var t=el('div','tot');t.appendChild(el('span',null,'Total'));t.appendChild(el('b',null,money(r.total)+' lei'));sum.appendChild(t);
   sum.appendChild(el('div','ln','Durată maximă estimată: '+dur(r.dmax)));
   if(r.two&&r.dmax>13*60){var w2=el('div');w2.style.cssText='margin-top:6px;padding:10px 12px;border-radius:10px;background:#FFFFFF;color:#B84700;font-weight:700';w2.textContent='Pentru 2 mașini, lucrul poate începe de la 08:00, ca să terminăm până la 22:00.';sum.appendChild(w2);}
  }
@@ -358,7 +358,7 @@ function waLink(r){
   });
   L.push('');
   r.fees.forEach(function(f){L.push('- '+f[0]+': +'+money(f[1])+' lei');});
-  L.push('TOTAL estimativ: '+money(r.total)+' lei');
+  L.push('TOTAL: '+money(r.total)+' lei');
   L.push('Durată maximă estimată: '+dur(r.dmax));
   if(r.two&&r.dmax>13*60)L.push('Început posibil de la 08:00 (2 mașini).');
  }

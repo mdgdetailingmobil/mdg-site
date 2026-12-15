@@ -54,7 +54,7 @@ var WA=g('WHATSAPP','40748584521');
 
 /* ===== prețurile din pagină, completate din date-site.js ===== */
 (function(){var M={det:DET,int:INT,par:[0].concat(PA)};
-var S={degresare:g('DEGRESARE_PARBRIZ',90),'taxa-opt':ONLY_OPT_FEE,deplasare:ZONE_FEE,portbagaj:g('SUPLIMENT_PORTBAGAJ',35)};
+var S={degresare:g('DEGRESARE_PARBRIZ',90),'taxa-opt':ONLY_OPT_FEE,deplasare:ZONE_FEE,portbagaj:g('SUPLIMENT_PORTBAGAJ',50)};
 OPT.forEach(function(o){if(o.qty)S[o.k]=o.unit;else{M[o.k]=o.p;S[o.k]=o.p[0];}});
 document.querySelectorAll('[data-mdg]').forEach(function(e){var k=e.getAttribute('data-mdg'),m=k.match(/^(.+)-(\d+)$/),v;
  if(m&&M[m[1]])v=M[m[1]][+m[2]];else if(S[k]!=null)v=S[k];if(v!=null)e.textContent=v;});})();

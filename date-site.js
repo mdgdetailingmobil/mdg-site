@@ -133,7 +133,7 @@ window.MDG = {
 
   TAXA_DEPLASARE:          25,   // în afara Clujului
   TAXA_DOAR_OPTIONALE:     50,   // când se aleg doar servicii opționale
-  SUPLIMENT_PORTBAGAJ:     35,   // portbagaj plin
+  SUPLIMENT_PORTBAGAJ:     50,   // portbagaj plin
   PAR_ANIMALE:             [25, 50, 75],   // puțin / mediu / mult păr
 
 

@@ -33,9 +33,9 @@ window.MDG = {
 
   // Pauza minimă între două programări (drum și pregătire), în minute.
   // Coșul nu lasă clientul să aleagă o oră la care serviciul nu încape cu tot cu pauza.
-  PAUZA_INTRE_PROGRAMARI_MIN: 15,
+  PAUZA_INTRE_PROGRAMARI_MIN: 20,
   // Pauza când clientul e în afara Clujului (Florești, Apahida, Baciu, Feleacu), în minute.
-  PAUZA_AFARA_CLUJ_MIN: 25,
+  PAUZA_AFARA_CLUJ_MIN: 30,
 
   // Orele de facultate, care se repetă în fiecare săptămână.
   // Zile posibile: luni, marti, miercuri, joi, vineri, sambata, duminica

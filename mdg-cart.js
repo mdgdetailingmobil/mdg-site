@@ -354,7 +354,7 @@ function waLink(r){
    cr.lines.forEach(function(l){L.push('- '+l[0]+': '+money(l[1])+' lei');});
    if(cr.disc)L.push(cr.lbl.replace('−','-')+': -'+money(cr.disc)+' lei');
    if(cr.petFee)L.push('- Supliment păr de animale ('+cr.pet[1].toLowerCase()+'): +'+money(cr.petFee)+' lei');
-   L.push('Animale în mașină: '+(cr.st.pet==='nu'?'nu':'da ('+cr.pet[1].toLowerCase()+')'));
+   L.push(cr.st.pet==='nu'?'Păr de animale: nu':'Animale în mașină: da ('+cr.pet[1].toLowerCase()+')');
   });
   L.push('');
   r.fees.forEach(function(f){L.push('- '+f[0]+': +'+money(f[1])+' lei');});

@@ -48,7 +48,7 @@ var OPT=g('SERVICII_OPTIONALE',OPT_DEF).map(function(x){var d=x.durata_min||[0,0
 function optP(k){for(var i=0;i<OPT.length;i++)if(OPT[i].k===k)return OPT[i];return null;}
 var PA=g('PAR_ANIMALE',[25,50,75]);
 var PET=[['nu','Nu',0,0],['putin','Păr puțin',PA[0],15],['mediu','Păr mediu',PA[1],30],['mult','Păr mult',PA[2],45]];
-var ZONE_FEE=g('TAXA_DEPLASARE',30), ONLY_OPT_FEE=g('TAXA_DOAR_OPTIONALE',50);
+var ZONE_FEE=g('TAXA_DEPLASARE',25), ONLY_OPT_FEE=g('TAXA_DOAR_OPTIONALE',50);
 [].forEach.call(document.querySelectorAll('#i-zone option'),function(o){if(o.value!=='Cluj-Napoca')o.textContent=o.value+' (+'+ZONE_FEE+' lei deplasare)';});
 var WA=g('WHATSAPP','40748584521');
 

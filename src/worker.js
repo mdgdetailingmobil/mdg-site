@@ -3,6 +3,7 @@
 // /stats?k=CHEIE -> pagina privată cu cifrele (CHEIE = secretul STATS_KEY din Cloudflare)
 const EV = ['vizita', 'cos', 'rezervare', 'whatsapp', 'telefon'];
 const NUME = { vizita: 'Vizitatori', cos: 'Au deschis coșul', rezervare: 'Rezervări trimise', whatsapp: 'WhatsApp direct', telefon: 'Apeluri' };
+const norm = (x) => String(x || '').trim().toLowerCase();
 const zi = (d) => new Intl.DateTimeFormat('en-CA', { timeZone: 'Europe/Bucharest' }).format(d);
 
 export default {
@@ -18,7 +19,7 @@ export default {
       return new Response(null, { status: 204, headers: { 'cache-control': 'no-store' } });
     }
     if (u.pathname === '/stats') {
-      if (!env.STATS_KEY || u.searchParams.get('k') !== env.STATS_KEY || !env.STATS) {
+      if (!env.STATS_KEY || norm(u.searchParams.get('k')) !== norm(env.STATS_KEY) || !env.STATS) {
         return new Response('Pagina nu există.', { status: 404 });
       }
       return new Response(await pagina(env), {

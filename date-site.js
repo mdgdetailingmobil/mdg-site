@@ -49,7 +49,7 @@ window.MDG = {
   // Exemplu: '2026-12-16': [['11:00', '15:30']],
   // Două rezervări în aceeași zi: '2026-12-16': [['09:00', '12:30'], ['14:00', '18:00']],
   REZERVARI: {
-
+    '2026-12-17': [['12:00', '16:50']]   // Daniel, Dacia Logan
   },
 
   // Zile sau perioade OCUPATE toată ziua (roșu): [prima zi, ultima zi]
